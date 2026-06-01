@@ -1,0 +1,2590 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.theyukicompany.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://www.theyukicompany.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.theyukicompany.com/">
+      <s:element name="GetGLAccountScheme">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGLAccountSchemeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGLAccountSchemeResult" type="tns:ArrayOfGlAccount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfGlAccount">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GlAccount" nillable="true" type="tns:GlAccount" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GlAccount">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="type" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="subtype" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="isEnabled" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="descripton" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="descriptionNL" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="descriptionFR" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="descriptionEN" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="isVATApplicable" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="deductableVATPercentage" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="professionalPercentage" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCustomPaymentMethods">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomPaymentMethodsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomPaymentMethodsResult" type="tns:ArrayOfPaymentMethod" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfPaymentMethod">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PaymentMethod" nillable="true" type="tns:PaymentMethod" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PaymentMethod">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRGSScheme">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rgsVersion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRGSSchemeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRGSSchemeResult" type="tns:ArrayOfRGSEntry" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfRGSEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RGSEntry" nillable="true" type="tns:RGSEntry" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RGSEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="YukiCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="YukiIsEnabled" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="YukiDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RgsReferenceCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RgsDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RgsFlipCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPeriodDateTable">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="yearID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPeriodDateTableResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPeriodDateTableResult" type="tns:AdministrationPeriod" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AdministrationPeriod">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="name" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="period" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="wholePeriod" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ISO8601Period" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetFinancialYearModifiedDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="yearID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFinancialYearModifiedDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetFinancialYearModifiedDateResult" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetStartBalanceByGlAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="bookyear" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="financialMode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetStartBalanceByGlAccountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetStartBalanceByGlAccountResult" type="tns:ArrayOfAccountStartBalance" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfAccountStartBalance">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="AccountStartBalance" nillable="true" type="tns:AccountStartBalance" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AccountStartBalance">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="accountID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="startBalance" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="accountDescription" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTransactionDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="financialMode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTransactionDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTransactionDetailsResult" type="tns:ArrayOfTransactionInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTransactionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TransactionInfo" nillable="true" type="tns:TransactionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TransactionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="hID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="transactionDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="transactionAmount" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="transactionAmountForeignCurrency" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="currencyRate" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="currency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="taxCodeDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fullName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CoCNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="VATNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="contactHID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="contactCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="contactCountry" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="contactZipcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="project" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="projectCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="glAccountCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentReference" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentFolder" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentFolderTab" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="contactID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="periodId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="company" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="mutationUser" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTransactionDocument">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="transactionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTransactionDocumentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTransactionDocumentResult" type="tns:TransactionDocument" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TransactionDocument">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="filedata" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetContactDefaultValues">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="contactID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetContactDefaultValuesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetContactDefaultValuesResult" type="tns:ArrayOfContactDefaultValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfContactDefaultValues">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ContactDefaultValues" nillable="true" type="tns:ContactDefaultValues" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ContactDefaultValues">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ContactId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContactName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DefaultBankAccount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DefaultValues" type="tns:ArrayOfDefaultValue" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDefaultValue">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DefaultValue" nillable="true" type="tns:DefaultValue" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DefaultValue">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="InputFields" type="tns:InputFields" />
+          <s:element minOccurs="0" maxOccurs="1" name="OutputFields" type="tns:OutputFields" />
+          <s:element minOccurs="1" maxOccurs="1" name="Created" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InputFields">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="DocumentType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContactName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Priority" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Amount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Currency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Text" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OutputFields">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="GLAccount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="VATCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentMethod" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentTerm" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTransactions">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="glAccountCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" default="0" name="financialMode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataGroups" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" default="0" name="numberOfRecords" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" default="0" name="startRecord" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="searchValues" type="tns:ArrayOfTransactionSearch" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTransactionSearch">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TransactionSearch" nillable="true" type="tns:TransactionSearch" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TransactionSearch">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SearchOption" type="tns:TransactionSearchOption" />
+          <s:element minOccurs="0" maxOccurs="1" name="SearchValue" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="TransactionSearchOption">
+        <s:restriction base="s:string">
+          <s:enumeration value="AmountGreaterThanEqual" />
+          <s:enumeration value="AmountLessThanEqual" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetTransactionsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTransactionsResult" type="tns:ArrayOfTransaction" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTransaction">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Transaction" nillable="true" type="tns:Transaction" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Transaction">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="hID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="transactionDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="glAccountCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="contact" type="tns:Contact" />
+          <s:element minOccurs="0" maxOccurs="1" name="document" type="tns:Document" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentProcessed" type="tns:DocumentProcessed" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentMatched" type="tns:DocumentMatched" />
+          <s:element minOccurs="0" maxOccurs="1" name="foreignCurrency" type="tns:ForeignCurrency" />
+          <s:element minOccurs="0" maxOccurs="1" name="vat" type="tns:VAT" />
+          <s:element minOccurs="0" maxOccurs="1" name="project" type="tns:ProjectInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Contact">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="HID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="fullName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="zipCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="country" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="contactCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CoCNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="VATNumber" type="s:string" />
+        </s:sequence>
+        <s:attribute name="id" type="s:string" />
+      </s:complexType>
+      <s:complexType name="Document">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="HID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="reference" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="typeDescription" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="folderId" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="folder" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="folderTabId" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="folderTab" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="created" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="modified" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="uploadMethod" type="s:string" />
+        </s:sequence>
+        <s:attribute name="id" type="s:string" />
+      </s:complexType>
+      <s:complexType name="DocumentProcessed">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="processedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="processedBy" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DocumentMatched">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="matchDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="matchedBy" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ForeignCurrency">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="amountFC" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="rate" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="currency" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="VAT">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="codeType" nillable="true" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="codeDescription" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="codePercentage" nillable="true" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ProjectInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="code" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetProjectBalance">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="projectCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProjectBalanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProjectBalanceResult" type="tns:ArrayOfProjectBalance" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfProjectBalance">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ProjectBalance" nillable="true" type="tns:ProjectBalance" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ProjectBalance">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="glAccountCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="project" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="projectCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetProjects">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="searchOption" type="tns:ProjectSearchOption" />
+            <s:element minOccurs="0" maxOccurs="1" name="searchValue" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ProjectSearchOption">
+        <s:restriction base="s:string">
+          <s:enumeration value="All" />
+          <s:enumeration value="Company" />
+          <s:enumeration value="Code" />
+          <s:enumeration value="Description" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetProjectsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProjectsResult" type="tns:ArrayOfProject" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfProject">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Project" nillable="true" type="tns:Project" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Project">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="HID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="company" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="contact" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="tags" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="budgetSales" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="budgetPurchase" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="contactID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetProjectsAndID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="searchOption" type="tns:ProjectSearchOption" />
+            <s:element minOccurs="0" maxOccurs="1" name="searchValue" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProjectsAndIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProjectsAndIDResult" type="tns:ArrayOfProject" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Authenticate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accessKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClient">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="clientID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="clientSecret" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accessKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClientResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateClientResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateByUserName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateByUserNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateByUserNameResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Domains">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DomainsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DomainsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Companies">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompaniesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CompaniesResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Administrations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsWithInternalCustomerCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsWithInternalCustomerCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationsWithInternalCustomerCodeResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCurrentDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCurrentDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCurrentDomainResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCurrentDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domainID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCurrentDomainResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Language">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LanguageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LanguageResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SupportedLanguages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SupportedLanguagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SupportedLanguagesResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLanguage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLanguageResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="ArrayOfGlAccount" nillable="true" type="tns:ArrayOfGlAccount" />
+      <s:element name="ArrayOfPaymentMethod" nillable="true" type="tns:ArrayOfPaymentMethod" />
+      <s:element name="ArrayOfRGSEntry" nillable="true" type="tns:ArrayOfRGSEntry" />
+      <s:element name="AdministrationPeriod" nillable="true" type="tns:AdministrationPeriod" />
+      <s:element name="dateTime" type="s:dateTime" />
+      <s:element name="ArrayOfAccountStartBalance" nillable="true" type="tns:ArrayOfAccountStartBalance" />
+      <s:element name="ArrayOfTransactionInfo" nillable="true" type="tns:ArrayOfTransactionInfo" />
+      <s:element name="TransactionDocument" nillable="true" type="tns:TransactionDocument" />
+      <s:element name="ArrayOfContactDefaultValues" nillable="true" type="tns:ArrayOfContactDefaultValues" />
+      <s:element name="ArrayOfProjectBalance" nillable="true" type="tns:ArrayOfProjectBalance" />
+      <s:element name="ArrayOfProject" nillable="true" type="tns:ArrayOfProject" />
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetGLAccountSchemeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGLAccountScheme" />
+  </wsdl:message>
+  <wsdl:message name="GetGLAccountSchemeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGLAccountSchemeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPaymentMethodsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomPaymentMethods" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPaymentMethodsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomPaymentMethodsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRGSSchemeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRGSScheme" />
+  </wsdl:message>
+  <wsdl:message name="GetRGSSchemeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRGSSchemeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPeriodDateTableSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPeriodDateTable" />
+  </wsdl:message>
+  <wsdl:message name="GetPeriodDateTableSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPeriodDateTableResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFinancialYearModifiedDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFinancialYearModifiedDate" />
+  </wsdl:message>
+  <wsdl:message name="GetFinancialYearModifiedDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFinancialYearModifiedDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetStartBalanceByGlAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetStartBalanceByGlAccount" />
+  </wsdl:message>
+  <wsdl:message name="GetStartBalanceByGlAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetStartBalanceByGlAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTransactionDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTransactionDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDocumentSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTransactionDocument" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDocumentSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTransactionDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetContactDefaultValuesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetContactDefaultValues" />
+  </wsdl:message>
+  <wsdl:message name="GetContactDefaultValuesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetContactDefaultValuesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTransactions" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectBalanceSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProjectBalance" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectBalanceSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProjectBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProjects" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProjectsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsAndIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProjectsAndID" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsAndIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProjectsAndIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapIn">
+    <wsdl:part name="parameters" element="tns:Authenticate" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateClient" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateClientResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateByUserName" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateByUserNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="DomainsSoapIn">
+    <wsdl:part name="parameters" element="tns:Domains" />
+  </wsdl:message>
+  <wsdl:message name="DomainsSoapOut">
+    <wsdl:part name="parameters" element="tns:DomainsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesSoapIn">
+    <wsdl:part name="parameters" element="tns:Companies" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesSoapOut">
+    <wsdl:part name="parameters" element="tns:CompaniesResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDSoapIn">
+    <wsdl:part name="parameters" element="tns:AdministrationID" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsSoapIn">
+    <wsdl:part name="parameters" element="tns:Administrations" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:AdministrationsWithInternalCustomerCode" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationsWithInternalCustomerCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCurrentDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCurrentDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:SetCurrentDomain" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:SetCurrentDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="LanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:Language" />
+  </wsdl:message>
+  <wsdl:message name="LanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:LanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesSoapIn">
+    <wsdl:part name="parameters" element="tns:SupportedLanguages" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesSoapOut">
+    <wsdl:part name="parameters" element="tns:SupportedLanguagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:SetLanguage" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:SetLanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGLAccountSchemeHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetGLAccountSchemeHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfGlAccount" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPaymentMethodsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPaymentMethodsHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfPaymentMethod" />
+  </wsdl:message>
+  <wsdl:message name="GetRGSSchemeHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="rgsVersion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetRGSSchemeHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfRGSEntry" />
+  </wsdl:message>
+  <wsdl:message name="GetPeriodDateTableHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="yearID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPeriodDateTableHttpGetOut">
+    <wsdl:part name="Body" element="tns:AdministrationPeriod" />
+  </wsdl:message>
+  <wsdl:message name="GetFinancialYearModifiedDateHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="yearID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetFinancialYearModifiedDateHttpGetOut">
+    <wsdl:part name="Body" element="tns:dateTime" />
+  </wsdl:message>
+  <wsdl:message name="GetStartBalanceByGlAccountHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="bookyear" type="s:string" />
+    <wsdl:part name="financialMode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetStartBalanceByGlAccountHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfAccountStartBalance" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDetailsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+    <wsdl:part name="financialMode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDetailsHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfTransactionInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDocumentHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="transactionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDocumentHttpGetOut">
+    <wsdl:part name="Body" element="tns:TransactionDocument" />
+  </wsdl:message>
+  <wsdl:message name="GetContactDefaultValuesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="contactID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContactDefaultValuesHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContactDefaultValues" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectBalanceHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="projectCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectBalanceHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProjectBalance" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="searchOption" type="s:string" />
+    <wsdl:part name="searchValue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProject" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsAndIDHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="searchOption" type="s:string" />
+    <wsdl:part name="searchValue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsAndIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProject" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpGetIn">
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpGetIn">
+    <wsdl:part name="clientID" type="s:string" />
+    <wsdl:part name="clientSecret" type="s:string" />
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpGetIn">
+    <wsdl:part name="userName" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domainID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpGetOut" />
+  <wsdl:message name="LanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LanguageHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpGetOut" />
+  <wsdl:message name="GetGLAccountSchemeHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetGLAccountSchemeHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfGlAccount" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPaymentMethodsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPaymentMethodsHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfPaymentMethod" />
+  </wsdl:message>
+  <wsdl:message name="GetRGSSchemeHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="rgsVersion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetRGSSchemeHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfRGSEntry" />
+  </wsdl:message>
+  <wsdl:message name="GetPeriodDateTableHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="yearID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPeriodDateTableHttpPostOut">
+    <wsdl:part name="Body" element="tns:AdministrationPeriod" />
+  </wsdl:message>
+  <wsdl:message name="GetFinancialYearModifiedDateHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="yearID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetFinancialYearModifiedDateHttpPostOut">
+    <wsdl:part name="Body" element="tns:dateTime" />
+  </wsdl:message>
+  <wsdl:message name="GetStartBalanceByGlAccountHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="bookyear" type="s:string" />
+    <wsdl:part name="financialMode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetStartBalanceByGlAccountHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfAccountStartBalance" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDetailsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+    <wsdl:part name="financialMode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDetailsHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfTransactionInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDocumentHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="transactionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionDocumentHttpPostOut">
+    <wsdl:part name="Body" element="tns:TransactionDocument" />
+  </wsdl:message>
+  <wsdl:message name="GetContactDefaultValuesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="contactID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContactDefaultValuesHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfContactDefaultValues" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectBalanceHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="projectCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectBalanceHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProjectBalance" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="searchOption" type="s:string" />
+    <wsdl:part name="searchValue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProject" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsAndIDHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="searchOption" type="s:string" />
+    <wsdl:part name="searchValue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectsAndIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfProject" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpPostIn">
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpPostIn">
+    <wsdl:part name="clientID" type="s:string" />
+    <wsdl:part name="clientSecret" type="s:string" />
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpPostIn">
+    <wsdl:part name="userName" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domainID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpPostOut" />
+  <wsdl:message name="LanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LanguageHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpPostOut" />
+  <wsdl:portType name="AccountingInfoSoap">
+    <wsdl:operation name="GetGLAccountScheme">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all GL accounts in a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetGLAccountSchemeSoapIn" />
+      <wsdl:output message="tns:GetGLAccountSchemeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPaymentMethods">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve all custom Payment Methods</wsdl:documentation>
+      <wsdl:input message="tns:GetCustomPaymentMethodsSoapIn" />
+      <wsdl:output message="tns:GetCustomPaymentMethodsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRGSScheme">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all GL accounts with RGS codes in a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetRGSSchemeSoapIn" />
+      <wsdl:output message="tns:GetRGSSchemeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPeriodDateTable">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the start date of the given financial year per administration</wsdl:documentation>
+      <wsdl:input message="tns:GetPeriodDateTableSoapIn" />
+      <wsdl:output message="tns:GetPeriodDateTableSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFinancialYearModifiedDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the last modified date of the transactions in a financial year</wsdl:documentation>
+      <wsdl:input message="tns:GetFinancialYearModifiedDateSoapIn" />
+      <wsdl:output message="tns:GetFinancialYearModifiedDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStartBalanceByGlAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of a GL account</wsdl:documentation>
+      <wsdl:input message="tns:GetStartBalanceByGlAccountSoapIn" />
+      <wsdl:output message="tns:GetStartBalanceByGlAccountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDetails">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns transaction details</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionDetailsSoapIn" />
+      <wsdl:output message="tns:GetTransactionDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDocument">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns document as binary data for the given transactionID</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionDocumentSoapIn" />
+      <wsdl:output message="tns:GetTransactionDocumentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContactDefaultValues">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns default values for the given contact and administration</wsdl:documentation>
+      <wsdl:input message="tns:GetContactDefaultValuesSoapIn" />
+      <wsdl:output message="tns:GetContactDefaultValuesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get GL account transactions</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionsSoapIn" />
+      <wsdl:output message="tns:GetTransactionsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of a project per GL account</wsdl:documentation>
+      <wsdl:input message="tns:GetProjectBalanceSoapIn" />
+      <wsdl:output message="tns:GetProjectBalanceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjects">
+      <wsdl:input message="tns:GetProjectsSoapIn" />
+      <wsdl:output message="tns:GetProjectsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectsAndID">
+      <wsdl:input message="tns:GetProjectsAndIDSoapIn" />
+      <wsdl:output message="tns:GetProjectsAndIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateSoapIn" />
+      <wsdl:output message="tns:AuthenticateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientSoapIn" />
+      <wsdl:output message="tns:AuthenticateClientSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameSoapIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsSoapIn" />
+      <wsdl:output message="tns:DomainsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesSoapIn" />
+      <wsdl:output message="tns:CompaniesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDSoapIn" />
+      <wsdl:output message="tns:AdministrationIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsSoapIn" />
+      <wsdl:output message="tns:AdministrationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeSoapIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainSoapIn" />
+      <wsdl:output message="tns:GetCurrentDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainSoapIn" />
+      <wsdl:output message="tns:SetCurrentDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageSoapIn" />
+      <wsdl:output message="tns:LanguageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesSoapIn" />
+      <wsdl:output message="tns:SupportedLanguagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageSoapIn" />
+      <wsdl:output message="tns:SetLanguageSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AccountingInfoHttpGet">
+    <wsdl:operation name="GetGLAccountScheme">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all GL accounts in a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetGLAccountSchemeHttpGetIn" />
+      <wsdl:output message="tns:GetGLAccountSchemeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPaymentMethods">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve all custom Payment Methods</wsdl:documentation>
+      <wsdl:input message="tns:GetCustomPaymentMethodsHttpGetIn" />
+      <wsdl:output message="tns:GetCustomPaymentMethodsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRGSScheme">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all GL accounts with RGS codes in a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetRGSSchemeHttpGetIn" />
+      <wsdl:output message="tns:GetRGSSchemeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPeriodDateTable">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the start date of the given financial year per administration</wsdl:documentation>
+      <wsdl:input message="tns:GetPeriodDateTableHttpGetIn" />
+      <wsdl:output message="tns:GetPeriodDateTableHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFinancialYearModifiedDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the last modified date of the transactions in a financial year</wsdl:documentation>
+      <wsdl:input message="tns:GetFinancialYearModifiedDateHttpGetIn" />
+      <wsdl:output message="tns:GetFinancialYearModifiedDateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStartBalanceByGlAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of a GL account</wsdl:documentation>
+      <wsdl:input message="tns:GetStartBalanceByGlAccountHttpGetIn" />
+      <wsdl:output message="tns:GetStartBalanceByGlAccountHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDetails">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns transaction details</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionDetailsHttpGetIn" />
+      <wsdl:output message="tns:GetTransactionDetailsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDocument">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns document as binary data for the given transactionID</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionDocumentHttpGetIn" />
+      <wsdl:output message="tns:GetTransactionDocumentHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContactDefaultValues">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns default values for the given contact and administration</wsdl:documentation>
+      <wsdl:input message="tns:GetContactDefaultValuesHttpGetIn" />
+      <wsdl:output message="tns:GetContactDefaultValuesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of a project per GL account</wsdl:documentation>
+      <wsdl:input message="tns:GetProjectBalanceHttpGetIn" />
+      <wsdl:output message="tns:GetProjectBalanceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjects">
+      <wsdl:input message="tns:GetProjectsHttpGetIn" />
+      <wsdl:output message="tns:GetProjectsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectsAndID">
+      <wsdl:input message="tns:GetProjectsAndIDHttpGetIn" />
+      <wsdl:output message="tns:GetProjectsAndIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateClientHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsHttpGetIn" />
+      <wsdl:output message="tns:DomainsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesHttpGetIn" />
+      <wsdl:output message="tns:CompaniesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDHttpGetIn" />
+      <wsdl:output message="tns:AdministrationIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsHttpGetIn" />
+      <wsdl:output message="tns:AdministrationsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeHttpGetIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainHttpGetIn" />
+      <wsdl:output message="tns:GetCurrentDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainHttpGetIn" />
+      <wsdl:output message="tns:SetCurrentDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageHttpGetIn" />
+      <wsdl:output message="tns:LanguageHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesHttpGetIn" />
+      <wsdl:output message="tns:SupportedLanguagesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageHttpGetIn" />
+      <wsdl:output message="tns:SetLanguageHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AccountingInfoHttpPost">
+    <wsdl:operation name="GetGLAccountScheme">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all GL accounts in a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetGLAccountSchemeHttpPostIn" />
+      <wsdl:output message="tns:GetGLAccountSchemeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPaymentMethods">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve all custom Payment Methods</wsdl:documentation>
+      <wsdl:input message="tns:GetCustomPaymentMethodsHttpPostIn" />
+      <wsdl:output message="tns:GetCustomPaymentMethodsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRGSScheme">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all GL accounts with RGS codes in a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetRGSSchemeHttpPostIn" />
+      <wsdl:output message="tns:GetRGSSchemeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPeriodDateTable">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the start date of the given financial year per administration</wsdl:documentation>
+      <wsdl:input message="tns:GetPeriodDateTableHttpPostIn" />
+      <wsdl:output message="tns:GetPeriodDateTableHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFinancialYearModifiedDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the last modified date of the transactions in a financial year</wsdl:documentation>
+      <wsdl:input message="tns:GetFinancialYearModifiedDateHttpPostIn" />
+      <wsdl:output message="tns:GetFinancialYearModifiedDateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStartBalanceByGlAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of a GL account</wsdl:documentation>
+      <wsdl:input message="tns:GetStartBalanceByGlAccountHttpPostIn" />
+      <wsdl:output message="tns:GetStartBalanceByGlAccountHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDetails">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns transaction details</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionDetailsHttpPostIn" />
+      <wsdl:output message="tns:GetTransactionDetailsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDocument">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns document as binary data for the given transactionID</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionDocumentHttpPostIn" />
+      <wsdl:output message="tns:GetTransactionDocumentHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContactDefaultValues">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns default values for the given contact and administration</wsdl:documentation>
+      <wsdl:input message="tns:GetContactDefaultValuesHttpPostIn" />
+      <wsdl:output message="tns:GetContactDefaultValuesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of a project per GL account</wsdl:documentation>
+      <wsdl:input message="tns:GetProjectBalanceHttpPostIn" />
+      <wsdl:output message="tns:GetProjectBalanceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjects">
+      <wsdl:input message="tns:GetProjectsHttpPostIn" />
+      <wsdl:output message="tns:GetProjectsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectsAndID">
+      <wsdl:input message="tns:GetProjectsAndIDHttpPostIn" />
+      <wsdl:output message="tns:GetProjectsAndIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateClientHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsHttpPostIn" />
+      <wsdl:output message="tns:DomainsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesHttpPostIn" />
+      <wsdl:output message="tns:CompaniesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDHttpPostIn" />
+      <wsdl:output message="tns:AdministrationIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsHttpPostIn" />
+      <wsdl:output message="tns:AdministrationsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeHttpPostIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainHttpPostIn" />
+      <wsdl:output message="tns:GetCurrentDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainHttpPostIn" />
+      <wsdl:output message="tns:SetCurrentDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageHttpPostIn" />
+      <wsdl:output message="tns:LanguageHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesHttpPostIn" />
+      <wsdl:output message="tns:SupportedLanguagesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageHttpPostIn" />
+      <wsdl:output message="tns:SetLanguageHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AccountingInfoSoap" type="tns:AccountingInfoSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetGLAccountScheme">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetGLAccountScheme" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPaymentMethods">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetCustomPaymentMethods" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRGSScheme">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetRGSScheme" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPeriodDateTable">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetPeriodDateTable" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFinancialYearModifiedDate">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetFinancialYearModifiedDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetStartBalanceByGlAccount">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetStartBalanceByGlAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDetails">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetTransactionDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDocument">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetTransactionDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactDefaultValues">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetContactDefaultValues" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactions">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectBalance">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetProjectBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjects">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetProjects" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectsAndID">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetProjectsAndID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap:operation soapAction="http://www.theyukicompany.com/Authenticate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <soap:operation soapAction="http://www.theyukicompany.com/AuthenticateClient" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <soap:operation soapAction="http://www.theyukicompany.com/AuthenticateByUserName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <soap:operation soapAction="http://www.theyukicompany.com/Domains" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <soap:operation soapAction="http://www.theyukicompany.com/Companies" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <soap:operation soapAction="http://www.theyukicompany.com/AdministrationID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <soap:operation soapAction="http://www.theyukicompany.com/Administrations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <soap:operation soapAction="http://www.theyukicompany.com/AdministrationsWithInternalCustomerCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/SetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <soap:operation soapAction="http://www.theyukicompany.com/Language" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <soap:operation soapAction="http://www.theyukicompany.com/SupportedLanguages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <soap:operation soapAction="http://www.theyukicompany.com/SetLanguage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AccountingInfoSoap12" type="tns:AccountingInfoSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetGLAccountScheme">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetGLAccountScheme" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPaymentMethods">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetCustomPaymentMethods" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRGSScheme">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetRGSScheme" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPeriodDateTable">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetPeriodDateTable" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFinancialYearModifiedDate">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetFinancialYearModifiedDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetStartBalanceByGlAccount">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetStartBalanceByGlAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDetails">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetTransactionDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDocument">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetTransactionDocument" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactDefaultValues">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetContactDefaultValues" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactions">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetTransactions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectBalance">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetProjectBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjects">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetProjects" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectsAndID">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetProjectsAndID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Authenticate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AuthenticateClient" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AuthenticateByUserName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Domains" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Companies" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AdministrationID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Administrations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AdministrationsWithInternalCustomerCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Language" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SupportedLanguages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SetLanguage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AccountingInfoHttpGet" type="tns:AccountingInfoHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetGLAccountScheme">
+      <http:operation location="/GetGLAccountScheme" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPaymentMethods">
+      <http:operation location="/GetCustomPaymentMethods" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRGSScheme">
+      <http:operation location="/GetRGSScheme" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPeriodDateTable">
+      <http:operation location="/GetPeriodDateTable" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFinancialYearModifiedDate">
+      <http:operation location="/GetFinancialYearModifiedDate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetStartBalanceByGlAccount">
+      <http:operation location="/GetStartBalanceByGlAccount" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDetails">
+      <http:operation location="/GetTransactionDetails" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDocument">
+      <http:operation location="/GetTransactionDocument" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactDefaultValues">
+      <http:operation location="/GetContactDefaultValues" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectBalance">
+      <http:operation location="/GetProjectBalance" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjects">
+      <http:operation location="/GetProjects" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectsAndID">
+      <http:operation location="/GetProjectsAndID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <http:operation location="/Authenticate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <http:operation location="/AuthenticateClient" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <http:operation location="/AuthenticateByUserName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <http:operation location="/Domains" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <http:operation location="/Companies" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <http:operation location="/AdministrationID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <http:operation location="/Administrations" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <http:operation location="/AdministrationsWithInternalCustomerCode" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <http:operation location="/GetCurrentDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <http:operation location="/SetCurrentDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <http:operation location="/Language" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <http:operation location="/SupportedLanguages" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <http:operation location="/SetLanguage" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AccountingInfoHttpPost" type="tns:AccountingInfoHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetGLAccountScheme">
+      <http:operation location="/GetGLAccountScheme" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPaymentMethods">
+      <http:operation location="/GetCustomPaymentMethods" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRGSScheme">
+      <http:operation location="/GetRGSScheme" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPeriodDateTable">
+      <http:operation location="/GetPeriodDateTable" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFinancialYearModifiedDate">
+      <http:operation location="/GetFinancialYearModifiedDate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetStartBalanceByGlAccount">
+      <http:operation location="/GetStartBalanceByGlAccount" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDetails">
+      <http:operation location="/GetTransactionDetails" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionDocument">
+      <http:operation location="/GetTransactionDocument" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContactDefaultValues">
+      <http:operation location="/GetContactDefaultValues" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectBalance">
+      <http:operation location="/GetProjectBalance" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjects">
+      <http:operation location="/GetProjects" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectsAndID">
+      <http:operation location="/GetProjectsAndID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <http:operation location="/Authenticate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <http:operation location="/AuthenticateClient" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <http:operation location="/AuthenticateByUserName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <http:operation location="/Domains" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <http:operation location="/Companies" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <http:operation location="/AdministrationID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <http:operation location="/Administrations" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <http:operation location="/AdministrationsWithInternalCustomerCode" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <http:operation location="/GetCurrentDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <http:operation location="/SetCurrentDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <http:operation location="/Language" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <http:operation location="/SupportedLanguages" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <http:operation location="/SetLanguage" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AccountingInfo">
+    <wsdl:port name="AccountingInfoSoap" binding="tns:AccountingInfoSoap">
+      <soap:address location="https://api.yukiworks.be/ws/AccountingInfo.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AccountingInfoSoap12" binding="tns:AccountingInfoSoap12">
+      <soap12:address location="https://api.yukiworks.be/ws/AccountingInfo.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AccountingInfoHttpGet" binding="tns:AccountingInfoHttpGet">
+      <http:address location="http://api.yukiworks.be/ws/AccountingInfo.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AccountingInfoHttpPost" binding="tns:AccountingInfoHttpPost">
+      <http:address location="http://api.yukiworks.be/ws/AccountingInfo.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

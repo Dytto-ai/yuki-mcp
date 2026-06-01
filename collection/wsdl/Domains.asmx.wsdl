@@ -1,0 +1,1917 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.theyukicompany.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://www.theyukicompany.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.theyukicompany.com/">
+      <s:element name="GetDomainName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainNameResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="defaultLanguage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateDomainResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateTrialDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="defaultLanguage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateTrialDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateTrialDomainResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainUsers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainUsersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainUsersResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddDomainUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domain" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="roles" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrations" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="sendMessage" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="customMessage" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddDomainUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddDomainUserResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainFunctions">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainFunctionsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainFunctionsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateDomainFunctions">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domain" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="domainFunction" type="tns:DomainFunction" />
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="DomainFunction">
+        <s:restriction base="s:string">
+          <s:enumeration value="BOResponsible" />
+          <s:enumeration value="BOBackup" />
+          <s:enumeration value="BOController" />
+          <s:enumeration value="BOAccountManager" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UpdateDomainFunctionsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateDomainFunctionsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LyantheRecognitionEngine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domain" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="enableLyanthe" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LyantheRecognitionEngineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LyantheRecognitionEngineResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Authenticate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accessKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClient">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="clientID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="clientSecret" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accessKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClientResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateClientResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateByUserName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateByUserNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateByUserNameResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Domains">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DomainsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DomainsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Companies">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompaniesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CompaniesResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Administrations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsWithInternalCustomerCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsWithInternalCustomerCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationsWithInternalCustomerCodeResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCurrentDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCurrentDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCurrentDomainResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCurrentDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domainID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCurrentDomainResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Language">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LanguageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LanguageResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SupportedLanguages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SupportedLanguagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SupportedLanguagesResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLanguage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLanguageResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetDomainNameSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainName" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainNameSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateDomain" />
+  </wsdl:message>
+  <wsdl:message name="CreateDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateTrialDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateTrialDomain" />
+  </wsdl:message>
+  <wsdl:message name="CreateTrialDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateTrialDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainUsersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainUsers" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainUsersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddDomainUserSoapIn">
+    <wsdl:part name="parameters" element="tns:AddDomainUser" />
+  </wsdl:message>
+  <wsdl:message name="AddDomainUserSoapOut">
+    <wsdl:part name="parameters" element="tns:AddDomainUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFunctionsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainFunctions" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFunctionsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainFunctionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainFunctionsSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateDomainFunctions" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainFunctionsSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateDomainFunctionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="LyantheRecognitionEngineSoapIn">
+    <wsdl:part name="parameters" element="tns:LyantheRecognitionEngine" />
+  </wsdl:message>
+  <wsdl:message name="LyantheRecognitionEngineSoapOut">
+    <wsdl:part name="parameters" element="tns:LyantheRecognitionEngineResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapIn">
+    <wsdl:part name="parameters" element="tns:Authenticate" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateClient" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateClientResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateByUserName" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateByUserNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="DomainsSoapIn">
+    <wsdl:part name="parameters" element="tns:Domains" />
+  </wsdl:message>
+  <wsdl:message name="DomainsSoapOut">
+    <wsdl:part name="parameters" element="tns:DomainsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesSoapIn">
+    <wsdl:part name="parameters" element="tns:Companies" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesSoapOut">
+    <wsdl:part name="parameters" element="tns:CompaniesResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDSoapIn">
+    <wsdl:part name="parameters" element="tns:AdministrationID" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsSoapIn">
+    <wsdl:part name="parameters" element="tns:Administrations" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:AdministrationsWithInternalCustomerCode" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationsWithInternalCustomerCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCurrentDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCurrentDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:SetCurrentDomain" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:SetCurrentDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="LanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:Language" />
+  </wsdl:message>
+  <wsdl:message name="LanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:LanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesSoapIn">
+    <wsdl:part name="parameters" element="tns:SupportedLanguages" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesSoapOut">
+    <wsdl:part name="parameters" element="tns:SupportedLanguagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:SetLanguage" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:SetLanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainNameHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CreateDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="defaultLanguage" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreateDomainHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CreateTrialDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="defaultLanguage" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreateTrialDomainHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainUsersHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainUsersHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AddDomainUserHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="name" type="s:string" />
+    <wsdl:part name="roles" type="s:string" />
+    <wsdl:part name="administrations" type="s:string" />
+    <wsdl:part name="sendMessage" type="s:string" />
+    <wsdl:part name="customMessage" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddDomainUserHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFunctionsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFunctionsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainFunctionsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+    <wsdl:part name="domainFunction" type="s:string" />
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainFunctionsHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="LyantheRecognitionEngineHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+    <wsdl:part name="enableLyanthe" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LyantheRecognitionEngineHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpGetIn">
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpGetIn">
+    <wsdl:part name="clientID" type="s:string" />
+    <wsdl:part name="clientSecret" type="s:string" />
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpGetIn">
+    <wsdl:part name="userName" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domainID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpGetOut" />
+  <wsdl:message name="LanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LanguageHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpGetOut" />
+  <wsdl:message name="GetDomainNameHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CreateDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="defaultLanguage" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreateDomainHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CreateTrialDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="defaultLanguage" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreateTrialDomainHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainUsersHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainUsersHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AddDomainUserHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="name" type="s:string" />
+    <wsdl:part name="roles" type="s:string" />
+    <wsdl:part name="administrations" type="s:string" />
+    <wsdl:part name="sendMessage" type="s:string" />
+    <wsdl:part name="customMessage" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddDomainUserHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFunctionsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFunctionsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainFunctionsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+    <wsdl:part name="domainFunction" type="s:string" />
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainFunctionsHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="LyantheRecognitionEngineHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domain" type="s:string" />
+    <wsdl:part name="enableLyanthe" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LyantheRecognitionEngineHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpPostIn">
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpPostIn">
+    <wsdl:part name="clientID" type="s:string" />
+    <wsdl:part name="clientSecret" type="s:string" />
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpPostIn">
+    <wsdl:part name="userName" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domainID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpPostOut" />
+  <wsdl:message name="LanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LanguageHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpPostOut" />
+  <wsdl:portType name="DomainsSoap">
+    <wsdl:operation name="GetDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the possible name of a new domain based on an administration name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainNameSoapIn" />
+      <wsdl:output message="tns:GetDomainNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Create a new domain. If the domain name is empty, the administration name will be used.</wsdl:documentation>
+      <wsdl:input message="tns:CreateDomainSoapIn" />
+      <wsdl:output message="tns:CreateDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateTrialDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Create a new trial domain.If the domain name is empty, the administration name will be used.</wsdl:documentation>
+      <wsdl:input message="tns:CreateTrialDomainSoapIn" />
+      <wsdl:output message="tns:CreateTrialDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainUsers">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the users that have access to a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainUsersSoapIn" />
+      <wsdl:output message="tns:GetDomainUsersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddDomainUser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Adds a new user to a domain</wsdl:documentation>
+      <wsdl:input message="tns:AddDomainUserSoapIn" />
+      <wsdl:output message="tns:AddDomainUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFunctions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get the domain functions for a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainFunctionsSoapIn" />
+      <wsdl:output message="tns:GetDomainFunctionsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainFunctions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update the domain functions for a domain</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDomainFunctionsSoapIn" />
+      <wsdl:output message="tns:UpdateDomainFunctionsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LyantheRecognitionEngine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Marks or unmarks a domain as a Lyanthe domain</wsdl:documentation>
+      <wsdl:input message="tns:LyantheRecognitionEngineSoapIn" />
+      <wsdl:output message="tns:LyantheRecognitionEngineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateSoapIn" />
+      <wsdl:output message="tns:AuthenticateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientSoapIn" />
+      <wsdl:output message="tns:AuthenticateClientSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameSoapIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsSoapIn" />
+      <wsdl:output message="tns:DomainsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesSoapIn" />
+      <wsdl:output message="tns:CompaniesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDSoapIn" />
+      <wsdl:output message="tns:AdministrationIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsSoapIn" />
+      <wsdl:output message="tns:AdministrationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeSoapIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainSoapIn" />
+      <wsdl:output message="tns:GetCurrentDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainSoapIn" />
+      <wsdl:output message="tns:SetCurrentDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageSoapIn" />
+      <wsdl:output message="tns:LanguageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesSoapIn" />
+      <wsdl:output message="tns:SupportedLanguagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageSoapIn" />
+      <wsdl:output message="tns:SetLanguageSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DomainsHttpGet">
+    <wsdl:operation name="GetDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the possible name of a new domain based on an administration name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainNameHttpGetIn" />
+      <wsdl:output message="tns:GetDomainNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Create a new domain. If the domain name is empty, the administration name will be used.</wsdl:documentation>
+      <wsdl:input message="tns:CreateDomainHttpGetIn" />
+      <wsdl:output message="tns:CreateDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateTrialDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Create a new trial domain.If the domain name is empty, the administration name will be used.</wsdl:documentation>
+      <wsdl:input message="tns:CreateTrialDomainHttpGetIn" />
+      <wsdl:output message="tns:CreateTrialDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainUsers">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the users that have access to a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainUsersHttpGetIn" />
+      <wsdl:output message="tns:GetDomainUsersHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddDomainUser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Adds a new user to a domain</wsdl:documentation>
+      <wsdl:input message="tns:AddDomainUserHttpGetIn" />
+      <wsdl:output message="tns:AddDomainUserHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFunctions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get the domain functions for a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainFunctionsHttpGetIn" />
+      <wsdl:output message="tns:GetDomainFunctionsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainFunctions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update the domain functions for a domain</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDomainFunctionsHttpGetIn" />
+      <wsdl:output message="tns:UpdateDomainFunctionsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LyantheRecognitionEngine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Marks or unmarks a domain as a Lyanthe domain</wsdl:documentation>
+      <wsdl:input message="tns:LyantheRecognitionEngineHttpGetIn" />
+      <wsdl:output message="tns:LyantheRecognitionEngineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateClientHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsHttpGetIn" />
+      <wsdl:output message="tns:DomainsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesHttpGetIn" />
+      <wsdl:output message="tns:CompaniesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDHttpGetIn" />
+      <wsdl:output message="tns:AdministrationIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsHttpGetIn" />
+      <wsdl:output message="tns:AdministrationsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeHttpGetIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainHttpGetIn" />
+      <wsdl:output message="tns:GetCurrentDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainHttpGetIn" />
+      <wsdl:output message="tns:SetCurrentDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageHttpGetIn" />
+      <wsdl:output message="tns:LanguageHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesHttpGetIn" />
+      <wsdl:output message="tns:SupportedLanguagesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageHttpGetIn" />
+      <wsdl:output message="tns:SetLanguageHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DomainsHttpPost">
+    <wsdl:operation name="GetDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the possible name of a new domain based on an administration name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainNameHttpPostIn" />
+      <wsdl:output message="tns:GetDomainNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Create a new domain. If the domain name is empty, the administration name will be used.</wsdl:documentation>
+      <wsdl:input message="tns:CreateDomainHttpPostIn" />
+      <wsdl:output message="tns:CreateDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateTrialDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Create a new trial domain.If the domain name is empty, the administration name will be used.</wsdl:documentation>
+      <wsdl:input message="tns:CreateTrialDomainHttpPostIn" />
+      <wsdl:output message="tns:CreateTrialDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainUsers">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the users that have access to a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainUsersHttpPostIn" />
+      <wsdl:output message="tns:GetDomainUsersHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddDomainUser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Adds a new user to a domain</wsdl:documentation>
+      <wsdl:input message="tns:AddDomainUserHttpPostIn" />
+      <wsdl:output message="tns:AddDomainUserHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFunctions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get the domain functions for a domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainFunctionsHttpPostIn" />
+      <wsdl:output message="tns:GetDomainFunctionsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainFunctions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update the domain functions for a domain</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDomainFunctionsHttpPostIn" />
+      <wsdl:output message="tns:UpdateDomainFunctionsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LyantheRecognitionEngine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Marks or unmarks a domain as a Lyanthe domain</wsdl:documentation>
+      <wsdl:input message="tns:LyantheRecognitionEngineHttpPostIn" />
+      <wsdl:output message="tns:LyantheRecognitionEngineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateClientHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsHttpPostIn" />
+      <wsdl:output message="tns:DomainsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesHttpPostIn" />
+      <wsdl:output message="tns:CompaniesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDHttpPostIn" />
+      <wsdl:output message="tns:AdministrationIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsHttpPostIn" />
+      <wsdl:output message="tns:AdministrationsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeHttpPostIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainHttpPostIn" />
+      <wsdl:output message="tns:GetCurrentDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainHttpPostIn" />
+      <wsdl:output message="tns:SetCurrentDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageHttpPostIn" />
+      <wsdl:output message="tns:LanguageHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesHttpPostIn" />
+      <wsdl:output message="tns:SupportedLanguagesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageHttpPostIn" />
+      <wsdl:output message="tns:SetLanguageHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DomainsSoap" type="tns:DomainsSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainName">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetDomainName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/CreateDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateTrialDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/CreateTrialDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainUsers">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetDomainUsers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDomainUser">
+      <soap:operation soapAction="http://www.theyukicompany.com/AddDomainUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFunctions">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetDomainFunctions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainFunctions">
+      <soap:operation soapAction="http://www.theyukicompany.com/UpdateDomainFunctions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LyantheRecognitionEngine">
+      <soap:operation soapAction="http://www.theyukicompany.com/LyantheRecognitionEngine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap:operation soapAction="http://www.theyukicompany.com/Authenticate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <soap:operation soapAction="http://www.theyukicompany.com/AuthenticateClient" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <soap:operation soapAction="http://www.theyukicompany.com/AuthenticateByUserName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <soap:operation soapAction="http://www.theyukicompany.com/Domains" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <soap:operation soapAction="http://www.theyukicompany.com/Companies" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <soap:operation soapAction="http://www.theyukicompany.com/AdministrationID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <soap:operation soapAction="http://www.theyukicompany.com/Administrations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <soap:operation soapAction="http://www.theyukicompany.com/AdministrationsWithInternalCustomerCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/SetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <soap:operation soapAction="http://www.theyukicompany.com/Language" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <soap:operation soapAction="http://www.theyukicompany.com/SupportedLanguages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <soap:operation soapAction="http://www.theyukicompany.com/SetLanguage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DomainsSoap12" type="tns:DomainsSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainName">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetDomainName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/CreateDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateTrialDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/CreateTrialDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainUsers">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetDomainUsers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDomainUser">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AddDomainUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFunctions">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetDomainFunctions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainFunctions">
+      <soap12:operation soapAction="http://www.theyukicompany.com/UpdateDomainFunctions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LyantheRecognitionEngine">
+      <soap12:operation soapAction="http://www.theyukicompany.com/LyantheRecognitionEngine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Authenticate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AuthenticateClient" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AuthenticateByUserName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Domains" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Companies" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AdministrationID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Administrations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AdministrationsWithInternalCustomerCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Language" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SupportedLanguages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SetLanguage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DomainsHttpGet" type="tns:DomainsHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetDomainName">
+      <http:operation location="/GetDomainName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDomain">
+      <http:operation location="/CreateDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateTrialDomain">
+      <http:operation location="/CreateTrialDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainUsers">
+      <http:operation location="/GetDomainUsers" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDomainUser">
+      <http:operation location="/AddDomainUser" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFunctions">
+      <http:operation location="/GetDomainFunctions" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainFunctions">
+      <http:operation location="/UpdateDomainFunctions" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LyantheRecognitionEngine">
+      <http:operation location="/LyantheRecognitionEngine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <http:operation location="/Authenticate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <http:operation location="/AuthenticateClient" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <http:operation location="/AuthenticateByUserName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <http:operation location="/Domains" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <http:operation location="/Companies" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <http:operation location="/AdministrationID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <http:operation location="/Administrations" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <http:operation location="/AdministrationsWithInternalCustomerCode" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <http:operation location="/GetCurrentDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <http:operation location="/SetCurrentDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <http:operation location="/Language" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <http:operation location="/SupportedLanguages" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <http:operation location="/SetLanguage" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DomainsHttpPost" type="tns:DomainsHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetDomainName">
+      <http:operation location="/GetDomainName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDomain">
+      <http:operation location="/CreateDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateTrialDomain">
+      <http:operation location="/CreateTrialDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainUsers">
+      <http:operation location="/GetDomainUsers" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDomainUser">
+      <http:operation location="/AddDomainUser" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFunctions">
+      <http:operation location="/GetDomainFunctions" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainFunctions">
+      <http:operation location="/UpdateDomainFunctions" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LyantheRecognitionEngine">
+      <http:operation location="/LyantheRecognitionEngine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <http:operation location="/Authenticate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <http:operation location="/AuthenticateClient" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <http:operation location="/AuthenticateByUserName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <http:operation location="/Domains" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <http:operation location="/Companies" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <http:operation location="/AdministrationID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <http:operation location="/Administrations" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <http:operation location="/AdministrationsWithInternalCustomerCode" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <http:operation location="/GetCurrentDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <http:operation location="/SetCurrentDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <http:operation location="/Language" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <http:operation location="/SupportedLanguages" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <http:operation location="/SetLanguage" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Domains">
+    <wsdl:port name="DomainsSoap" binding="tns:DomainsSoap">
+      <soap:address location="https://api.yukiworks.be/ws/Domains.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DomainsSoap12" binding="tns:DomainsSoap12">
+      <soap12:address location="https://api.yukiworks.be/ws/Domains.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DomainsHttpGet" binding="tns:DomainsHttpGet">
+      <http:address location="http://api.yukiworks.be/ws/Domains.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DomainsHttpPost" binding="tns:DomainsHttpPost">
+      <http:address location="http://api.yukiworks.be/ws/Domains.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

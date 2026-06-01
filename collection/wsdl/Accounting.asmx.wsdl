@@ -1,0 +1,3082 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.theyukicompany.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://www.theyukicompany.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.theyukicompany.com/">
+      <s:element name="GLAccountBalance">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="transactionDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountBalanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountBalanceResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountBalanceFiscal">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="transactionDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountBalanceFiscalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountBalanceFiscalResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountBalanceYearEnd">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="transactionDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountBalanceYearEndResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountBalanceYearEndResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountTransactions">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountTransactionsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountTransactionsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountTransactionsAndContact">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountTransactionsAndContactResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountTransactionsAndContactResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountTransactionsFiscal">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GLAccountTransactionsFiscalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GLAccountTransactionsFiscalResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NetRevenue">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NetRevenueResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="NetRevenueResult" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NetRevenueFiscal">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NetRevenueFiscalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="NetRevenueFiscalResult" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingCreditorItems">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="OutstandingItemsSortOrder">
+        <s:restriction base="s:string">
+          <s:enumeration value="ContactAsc" />
+          <s:enumeration value="ContactDesc" />
+          <s:enumeration value="AmountAsc" />
+          <s:enumeration value="AmountDesc" />
+          <s:enumeration value="DateAsc" />
+          <s:enumeration value="DateDesc" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="OutstandingCreditorItemsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingCreditorItemsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingCreditorItemsByDateOutstanding">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+            <s:element minOccurs="1" maxOccurs="1" name="dateOutstanding" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingCreditorItemsByDateOutstandingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingCreditorItemsByDateOutstandingResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingCreditorItemsByDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingCreditorItemsByDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingCreditorItemsByDateResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingCreditorWithPaymentReference">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingCreditorWithPaymentReferenceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingCreditorWithPaymentReferenceResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorItems">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorItemsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingDebtorItemsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorItemsByDateOutstanding">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+            <s:element minOccurs="1" maxOccurs="1" name="dateOutstanding" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorItemsByDateOutstandingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingDebtorItemsByDateOutstandingResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorItemsWithLanguage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorItemsWithLanguageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingDebtorItemsWithLanguageResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorItemsByDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorItemsByDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingDebtorItemsByDateResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorWithPaymentReference">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="includeBankTransactions" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sortOrder" type="tns:OutstandingItemsSortOrder" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OutstandingDebtorWithPaymentReferenceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OutstandingDebtorWithPaymentReferenceResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckOutstandingItem">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reference" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckOutstandingItemResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckOutstandingItemResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckOutstandingItemAdmin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Reference" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckOutstandingItemAdminResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckOutstandingItemAdminResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProcessJournal">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xmlDoc">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProcessJournalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProcessJournalResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Authenticate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accessKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClient">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="clientID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="clientSecret" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accessKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClientResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateClientResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateByUserName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateByUserNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateByUserNameResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Domains">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DomainsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DomainsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Companies">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompaniesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CompaniesResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Administrations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsWithInternalCustomerCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsWithInternalCustomerCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationsWithInternalCustomerCodeResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCurrentDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCurrentDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCurrentDomainResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCurrentDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domainID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCurrentDomainResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Language">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LanguageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LanguageResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SupportedLanguages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SupportedLanguagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SupportedLanguagesResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLanguage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLanguageResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="decimal" type="s:decimal" />
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GLAccountBalanceSoapIn">
+    <wsdl:part name="parameters" element="tns:GLAccountBalance" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceSoapOut">
+    <wsdl:part name="parameters" element="tns:GLAccountBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceFiscalSoapIn">
+    <wsdl:part name="parameters" element="tns:GLAccountBalanceFiscal" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceFiscalSoapOut">
+    <wsdl:part name="parameters" element="tns:GLAccountBalanceFiscalResponse" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceYearEndSoapIn">
+    <wsdl:part name="parameters" element="tns:GLAccountBalanceYearEnd" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceYearEndSoapOut">
+    <wsdl:part name="parameters" element="tns:GLAccountBalanceYearEndResponse" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsSoapIn">
+    <wsdl:part name="parameters" element="tns:GLAccountTransactions" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsSoapOut">
+    <wsdl:part name="parameters" element="tns:GLAccountTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsAndContactSoapIn">
+    <wsdl:part name="parameters" element="tns:GLAccountTransactionsAndContact" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsAndContactSoapOut">
+    <wsdl:part name="parameters" element="tns:GLAccountTransactionsAndContactResponse" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsFiscalSoapIn">
+    <wsdl:part name="parameters" element="tns:GLAccountTransactionsFiscal" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsFiscalSoapOut">
+    <wsdl:part name="parameters" element="tns:GLAccountTransactionsFiscalResponse" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueSoapIn">
+    <wsdl:part name="parameters" element="tns:NetRevenue" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueSoapOut">
+    <wsdl:part name="parameters" element="tns:NetRevenueResponse" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueFiscalSoapIn">
+    <wsdl:part name="parameters" element="tns:NetRevenueFiscal" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueFiscalSoapOut">
+    <wsdl:part name="parameters" element="tns:NetRevenueFiscalResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingCreditorItems" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingCreditorItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateOutstandingSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingCreditorItemsByDateOutstanding" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateOutstandingSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingCreditorItemsByDateOutstandingResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingCreditorItemsByDate" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingCreditorItemsByDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorWithPaymentReferenceSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingCreditorWithPaymentReference" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorWithPaymentReferenceSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingCreditorWithPaymentReferenceResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorItems" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateOutstandingSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorItemsByDateOutstanding" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateOutstandingSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorItemsByDateOutstandingResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsWithLanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorItemsWithLanguage" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsWithLanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorItemsWithLanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorItemsByDate" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorItemsByDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorWithPaymentReferenceSoapIn">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorWithPaymentReference" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorWithPaymentReferenceSoapOut">
+    <wsdl:part name="parameters" element="tns:OutstandingDebtorWithPaymentReferenceResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckOutstandingItem" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckOutstandingItemResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemAdminSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckOutstandingItemAdmin" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemAdminSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckOutstandingItemAdminResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProcessJournalSoapIn">
+    <wsdl:part name="parameters" element="tns:ProcessJournal" />
+  </wsdl:message>
+  <wsdl:message name="ProcessJournalSoapOut">
+    <wsdl:part name="parameters" element="tns:ProcessJournalResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapIn">
+    <wsdl:part name="parameters" element="tns:Authenticate" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateClient" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateClientResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateByUserName" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateByUserNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="DomainsSoapIn">
+    <wsdl:part name="parameters" element="tns:Domains" />
+  </wsdl:message>
+  <wsdl:message name="DomainsSoapOut">
+    <wsdl:part name="parameters" element="tns:DomainsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesSoapIn">
+    <wsdl:part name="parameters" element="tns:Companies" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesSoapOut">
+    <wsdl:part name="parameters" element="tns:CompaniesResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDSoapIn">
+    <wsdl:part name="parameters" element="tns:AdministrationID" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsSoapIn">
+    <wsdl:part name="parameters" element="tns:Administrations" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:AdministrationsWithInternalCustomerCode" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationsWithInternalCustomerCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCurrentDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCurrentDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:SetCurrentDomain" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:SetCurrentDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="LanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:Language" />
+  </wsdl:message>
+  <wsdl:message name="LanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:LanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesSoapIn">
+    <wsdl:part name="parameters" element="tns:SupportedLanguages" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesSoapOut">
+    <wsdl:part name="parameters" element="tns:SupportedLanguagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:SetLanguage" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:SetLanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceFiscalHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceFiscalHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceYearEndHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceYearEndHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsAndContactHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsAndContactHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsFiscalHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsFiscalHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueHttpGetOut">
+    <wsdl:part name="Body" element="tns:decimal" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueFiscalHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueFiscalHttpGetOut">
+    <wsdl:part name="Body" element="tns:decimal" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateOutstandingHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="dateOutstanding" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateOutstandingHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorWithPaymentReferenceHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorWithPaymentReferenceHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateOutstandingHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="dateOutstanding" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateOutstandingHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsWithLanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsWithLanguageHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorWithPaymentReferenceHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorWithPaymentReferenceHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="Reference" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemAdminHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="Reference" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemAdminHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpGetIn">
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpGetIn">
+    <wsdl:part name="clientID" type="s:string" />
+    <wsdl:part name="clientSecret" type="s:string" />
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpGetIn">
+    <wsdl:part name="userName" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domainID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpGetOut" />
+  <wsdl:message name="LanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LanguageHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpGetOut" />
+  <wsdl:message name="GLAccountBalanceHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceFiscalHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceFiscalHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceYearEndHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountBalanceYearEndHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsAndContactHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsAndContactHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsFiscalHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="GLAccountCode" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GLAccountTransactionsFiscalHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueHttpPostOut">
+    <wsdl:part name="Body" element="tns:decimal" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueFiscalHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NetRevenueFiscalHttpPostOut">
+    <wsdl:part name="Body" element="tns:decimal" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateOutstandingHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="dateOutstanding" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateOutstandingHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorItemsByDateHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorWithPaymentReferenceHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingCreditorWithPaymentReferenceHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateOutstandingHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="dateOutstanding" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateOutstandingHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsWithLanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsWithLanguageHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorItemsByDateHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorWithPaymentReferenceHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="includeBankTransactions" type="s:string" />
+    <wsdl:part name="sortOrder" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OutstandingDebtorWithPaymentReferenceHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="Reference" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemAdminHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="Reference" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckOutstandingItemAdminHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpPostIn">
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpPostIn">
+    <wsdl:part name="clientID" type="s:string" />
+    <wsdl:part name="clientSecret" type="s:string" />
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpPostIn">
+    <wsdl:part name="userName" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domainID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpPostOut" />
+  <wsdl:message name="LanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LanguageHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpPostOut" />
+  <wsdl:portType name="AccountingSoap">
+    <wsdl:operation name="GLAccountBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceSoapIn" />
+      <wsdl:output message="tns:GLAccountBalanceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date, including fiscal corrections</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceFiscalSoapIn" />
+      <wsdl:output message="tns:GLAccountBalanceFiscalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceYearEnd">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date, including fiscal corrections and special accounts with extra details</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceYearEndSoapIn" />
+      <wsdl:output message="tns:GLAccountBalanceYearEndSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the transactions of a specific GL account of an administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsSoapIn" />
+      <wsdl:output message="tns:GLAccountTransactionsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsAndContact">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete - do not use</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsAndContactSoapIn" />
+      <wsdl:output message="tns:GLAccountTransactionsAndContactSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the transactions of a specific GL account (including fiscal corrections) of an administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsFiscalSoapIn" />
+      <wsdl:output message="tns:GLAccountTransactionsFiscalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenue">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the net turnover of a specific administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:NetRevenueSoapIn" />
+      <wsdl:output message="tns:NetRevenueSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenueFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the net turnover of a specific administration (including fiscal corrections) in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:NetRevenueFiscalSoapIn" />
+      <wsdl:output message="tns:NetRevenueFiscalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItems">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsSoapIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDateOutstanding">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list with the filter by Outstanding Date</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsByDateOutstandingSoapIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsByDateOutstandingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list by startdate / enddate</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsByDateSoapIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsByDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorWithPaymentReference">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list by startdate / enddate with PaymentReference</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorWithPaymentReferenceSoapIn" />
+      <wsdl:output message="tns:OutstandingCreditorWithPaymentReferenceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItems">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsSoapIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDateOutstanding">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list with the filter by Outstanding Date</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsByDateOutstandingSoapIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsByDateOutstandingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsWithLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list including the layout language</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsWithLanguageSoapIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsWithLanguageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list by startdate / enddate</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsByDateSoapIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsByDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorWithPaymentReference">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list by startdate / enddate with PaymentReference</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorWithPaymentReferenceSoapIn" />
+      <wsdl:output message="tns:OutstandingDebtorWithPaymentReferenceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItem">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns open amount for transaction referenced by the Reference parameter (can be either Invoice Number (Numeric) or ID (GUID).&lt;br&gt;&lt;b&gt;NOTE:&lt;/b&gt; Reference by GUID is unique, but reference by Invoice Number might return several items.</wsdl:documentation>
+      <wsdl:input message="tns:CheckOutstandingItemSoapIn" />
+      <wsdl:output message="tns:CheckOutstandingItemSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItemAdmin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns open amount for the given administration and transaction referenced by the Reference parameter (can be either Invoice Number (Numeric) or ID (GUID).&lt;br&gt;&lt;b&gt;NOTE:&lt;/b&gt; Reference by GUID is unique, but reference by Invoice Number might return several items.</wsdl:documentation>
+      <wsdl:input message="tns:CheckOutstandingItemAdminSoapIn" />
+      <wsdl:output message="tns:CheckOutstandingItemAdminSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcessJournal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Processes XML document containing general journal.</wsdl:documentation>
+      <wsdl:input message="tns:ProcessJournalSoapIn" />
+      <wsdl:output message="tns:ProcessJournalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateSoapIn" />
+      <wsdl:output message="tns:AuthenticateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientSoapIn" />
+      <wsdl:output message="tns:AuthenticateClientSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameSoapIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsSoapIn" />
+      <wsdl:output message="tns:DomainsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesSoapIn" />
+      <wsdl:output message="tns:CompaniesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDSoapIn" />
+      <wsdl:output message="tns:AdministrationIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsSoapIn" />
+      <wsdl:output message="tns:AdministrationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeSoapIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainSoapIn" />
+      <wsdl:output message="tns:GetCurrentDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainSoapIn" />
+      <wsdl:output message="tns:SetCurrentDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageSoapIn" />
+      <wsdl:output message="tns:LanguageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesSoapIn" />
+      <wsdl:output message="tns:SupportedLanguagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageSoapIn" />
+      <wsdl:output message="tns:SetLanguageSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AccountingHttpGet">
+    <wsdl:operation name="GLAccountBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceHttpGetIn" />
+      <wsdl:output message="tns:GLAccountBalanceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date, including fiscal corrections</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceFiscalHttpGetIn" />
+      <wsdl:output message="tns:GLAccountBalanceFiscalHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceYearEnd">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date, including fiscal corrections and special accounts with extra details</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceYearEndHttpGetIn" />
+      <wsdl:output message="tns:GLAccountBalanceYearEndHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the transactions of a specific GL account of an administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsHttpGetIn" />
+      <wsdl:output message="tns:GLAccountTransactionsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsAndContact">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete - do not use</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsAndContactHttpGetIn" />
+      <wsdl:output message="tns:GLAccountTransactionsAndContactHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the transactions of a specific GL account (including fiscal corrections) of an administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsFiscalHttpGetIn" />
+      <wsdl:output message="tns:GLAccountTransactionsFiscalHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenue">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the net turnover of a specific administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:NetRevenueHttpGetIn" />
+      <wsdl:output message="tns:NetRevenueHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenueFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the net turnover of a specific administration (including fiscal corrections) in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:NetRevenueFiscalHttpGetIn" />
+      <wsdl:output message="tns:NetRevenueFiscalHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItems">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsHttpGetIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDateOutstanding">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list with the filter by Outstanding Date</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsByDateOutstandingHttpGetIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsByDateOutstandingHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list by startdate / enddate</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsByDateHttpGetIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsByDateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorWithPaymentReference">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list by startdate / enddate with PaymentReference</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorWithPaymentReferenceHttpGetIn" />
+      <wsdl:output message="tns:OutstandingCreditorWithPaymentReferenceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItems">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsHttpGetIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDateOutstanding">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list with the filter by Outstanding Date</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsByDateOutstandingHttpGetIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsByDateOutstandingHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsWithLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list including the layout language</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsWithLanguageHttpGetIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsWithLanguageHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list by startdate / enddate</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsByDateHttpGetIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsByDateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorWithPaymentReference">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list by startdate / enddate with PaymentReference</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorWithPaymentReferenceHttpGetIn" />
+      <wsdl:output message="tns:OutstandingDebtorWithPaymentReferenceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItem">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns open amount for transaction referenced by the Reference parameter (can be either Invoice Number (Numeric) or ID (GUID).&lt;br&gt;&lt;b&gt;NOTE:&lt;/b&gt; Reference by GUID is unique, but reference by Invoice Number might return several items.</wsdl:documentation>
+      <wsdl:input message="tns:CheckOutstandingItemHttpGetIn" />
+      <wsdl:output message="tns:CheckOutstandingItemHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItemAdmin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns open amount for the given administration and transaction referenced by the Reference parameter (can be either Invoice Number (Numeric) or ID (GUID).&lt;br&gt;&lt;b&gt;NOTE:&lt;/b&gt; Reference by GUID is unique, but reference by Invoice Number might return several items.</wsdl:documentation>
+      <wsdl:input message="tns:CheckOutstandingItemAdminHttpGetIn" />
+      <wsdl:output message="tns:CheckOutstandingItemAdminHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateClientHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsHttpGetIn" />
+      <wsdl:output message="tns:DomainsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesHttpGetIn" />
+      <wsdl:output message="tns:CompaniesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDHttpGetIn" />
+      <wsdl:output message="tns:AdministrationIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsHttpGetIn" />
+      <wsdl:output message="tns:AdministrationsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeHttpGetIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainHttpGetIn" />
+      <wsdl:output message="tns:GetCurrentDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainHttpGetIn" />
+      <wsdl:output message="tns:SetCurrentDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageHttpGetIn" />
+      <wsdl:output message="tns:LanguageHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesHttpGetIn" />
+      <wsdl:output message="tns:SupportedLanguagesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageHttpGetIn" />
+      <wsdl:output message="tns:SetLanguageHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AccountingHttpPost">
+    <wsdl:operation name="GLAccountBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceHttpPostIn" />
+      <wsdl:output message="tns:GLAccountBalanceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date, including fiscal corrections</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceFiscalHttpPostIn" />
+      <wsdl:output message="tns:GLAccountBalanceFiscalHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceYearEnd">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the balance of all GL accounts in an administration on a specific date, including fiscal corrections and special accounts with extra details</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountBalanceYearEndHttpPostIn" />
+      <wsdl:output message="tns:GLAccountBalanceYearEndHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the transactions of a specific GL account of an administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsHttpPostIn" />
+      <wsdl:output message="tns:GLAccountTransactionsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsAndContact">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete - do not use</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsAndContactHttpPostIn" />
+      <wsdl:output message="tns:GLAccountTransactionsAndContactHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the transactions of a specific GL account (including fiscal corrections) of an administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:GLAccountTransactionsFiscalHttpPostIn" />
+      <wsdl:output message="tns:GLAccountTransactionsFiscalHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenue">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the net turnover of a specific administration in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:NetRevenueHttpPostIn" />
+      <wsdl:output message="tns:NetRevenueHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenueFiscal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the net turnover of a specific administration (including fiscal corrections) in a given date range</wsdl:documentation>
+      <wsdl:input message="tns:NetRevenueFiscalHttpPostIn" />
+      <wsdl:output message="tns:NetRevenueFiscalHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItems">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsHttpPostIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDateOutstanding">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list with the filter by Outstanding Date</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsByDateOutstandingHttpPostIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsByDateOutstandingHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list by startdate / enddate</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorItemsByDateHttpPostIn" />
+      <wsdl:output message="tns:OutstandingCreditorItemsByDateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorWithPaymentReference">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Creditors list by startdate / enddate with PaymentReference</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingCreditorWithPaymentReferenceHttpPostIn" />
+      <wsdl:output message="tns:OutstandingCreditorWithPaymentReferenceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItems">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsHttpPostIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDateOutstanding">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list with the filter by Outstanding Date</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsByDateOutstandingHttpPostIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsByDateOutstandingHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsWithLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list including the layout language</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsWithLanguageHttpPostIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsWithLanguageHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list by startdate / enddate</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorItemsByDateHttpPostIn" />
+      <wsdl:output message="tns:OutstandingDebtorItemsByDateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorWithPaymentReference">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">List of open items in Debtors list by startdate / enddate with PaymentReference</wsdl:documentation>
+      <wsdl:input message="tns:OutstandingDebtorWithPaymentReferenceHttpPostIn" />
+      <wsdl:output message="tns:OutstandingDebtorWithPaymentReferenceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItem">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns open amount for transaction referenced by the Reference parameter (can be either Invoice Number (Numeric) or ID (GUID).&lt;br&gt;&lt;b&gt;NOTE:&lt;/b&gt; Reference by GUID is unique, but reference by Invoice Number might return several items.</wsdl:documentation>
+      <wsdl:input message="tns:CheckOutstandingItemHttpPostIn" />
+      <wsdl:output message="tns:CheckOutstandingItemHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItemAdmin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns open amount for the given administration and transaction referenced by the Reference parameter (can be either Invoice Number (Numeric) or ID (GUID).&lt;br&gt;&lt;b&gt;NOTE:&lt;/b&gt; Reference by GUID is unique, but reference by Invoice Number might return several items.</wsdl:documentation>
+      <wsdl:input message="tns:CheckOutstandingItemAdminHttpPostIn" />
+      <wsdl:output message="tns:CheckOutstandingItemAdminHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateClientHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsHttpPostIn" />
+      <wsdl:output message="tns:DomainsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesHttpPostIn" />
+      <wsdl:output message="tns:CompaniesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDHttpPostIn" />
+      <wsdl:output message="tns:AdministrationIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsHttpPostIn" />
+      <wsdl:output message="tns:AdministrationsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeHttpPostIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainHttpPostIn" />
+      <wsdl:output message="tns:GetCurrentDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainHttpPostIn" />
+      <wsdl:output message="tns:SetCurrentDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageHttpPostIn" />
+      <wsdl:output message="tns:LanguageHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesHttpPostIn" />
+      <wsdl:output message="tns:SupportedLanguagesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageHttpPostIn" />
+      <wsdl:output message="tns:SetLanguageHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AccountingSoap" type="tns:AccountingSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GLAccountBalance">
+      <soap:operation soapAction="http://www.theyukicompany.com/GLAccountBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceFiscal">
+      <soap:operation soapAction="http://www.theyukicompany.com/GLAccountBalanceFiscal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceYearEnd">
+      <soap:operation soapAction="http://www.theyukicompany.com/GLAccountBalanceYearEnd" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactions">
+      <soap:operation soapAction="http://www.theyukicompany.com/GLAccountTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsAndContact">
+      <soap:operation soapAction="http://www.theyukicompany.com/GLAccountTransactionsAndContact" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsFiscal">
+      <soap:operation soapAction="http://www.theyukicompany.com/GLAccountTransactionsFiscal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenue">
+      <soap:operation soapAction="http://www.theyukicompany.com/NetRevenue" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenueFiscal">
+      <soap:operation soapAction="http://www.theyukicompany.com/NetRevenueFiscal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItems">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingCreditorItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDateOutstanding">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingCreditorItemsByDateOutstanding" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDate">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingCreditorItemsByDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorWithPaymentReference">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingCreditorWithPaymentReference" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItems">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDateOutstanding">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorItemsByDateOutstanding" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsWithLanguage">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorItemsWithLanguage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDate">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorItemsByDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorWithPaymentReference">
+      <soap:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorWithPaymentReference" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItem">
+      <soap:operation soapAction="http://www.theyukicompany.com/CheckOutstandingItem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItemAdmin">
+      <soap:operation soapAction="http://www.theyukicompany.com/CheckOutstandingItemAdmin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessJournal">
+      <soap:operation soapAction="http://www.theyukicompany.com/ProcessJournal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap:operation soapAction="http://www.theyukicompany.com/Authenticate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <soap:operation soapAction="http://www.theyukicompany.com/AuthenticateClient" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <soap:operation soapAction="http://www.theyukicompany.com/AuthenticateByUserName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <soap:operation soapAction="http://www.theyukicompany.com/Domains" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <soap:operation soapAction="http://www.theyukicompany.com/Companies" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <soap:operation soapAction="http://www.theyukicompany.com/AdministrationID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <soap:operation soapAction="http://www.theyukicompany.com/Administrations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <soap:operation soapAction="http://www.theyukicompany.com/AdministrationsWithInternalCustomerCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/SetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <soap:operation soapAction="http://www.theyukicompany.com/Language" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <soap:operation soapAction="http://www.theyukicompany.com/SupportedLanguages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <soap:operation soapAction="http://www.theyukicompany.com/SetLanguage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AccountingSoap12" type="tns:AccountingSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GLAccountBalance">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GLAccountBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceFiscal">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GLAccountBalanceFiscal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceYearEnd">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GLAccountBalanceYearEnd" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactions">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GLAccountTransactions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsAndContact">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GLAccountTransactionsAndContact" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsFiscal">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GLAccountTransactionsFiscal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenue">
+      <soap12:operation soapAction="http://www.theyukicompany.com/NetRevenue" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenueFiscal">
+      <soap12:operation soapAction="http://www.theyukicompany.com/NetRevenueFiscal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItems">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingCreditorItems" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDateOutstanding">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingCreditorItemsByDateOutstanding" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDate">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingCreditorItemsByDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorWithPaymentReference">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingCreditorWithPaymentReference" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItems">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorItems" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDateOutstanding">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorItemsByDateOutstanding" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsWithLanguage">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorItemsWithLanguage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDate">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorItemsByDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorWithPaymentReference">
+      <soap12:operation soapAction="http://www.theyukicompany.com/OutstandingDebtorWithPaymentReference" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItem">
+      <soap12:operation soapAction="http://www.theyukicompany.com/CheckOutstandingItem" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItemAdmin">
+      <soap12:operation soapAction="http://www.theyukicompany.com/CheckOutstandingItemAdmin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessJournal">
+      <soap12:operation soapAction="http://www.theyukicompany.com/ProcessJournal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Authenticate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AuthenticateClient" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AuthenticateByUserName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Domains" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Companies" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AdministrationID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Administrations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AdministrationsWithInternalCustomerCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Language" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SupportedLanguages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SetLanguage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AccountingHttpGet" type="tns:AccountingHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GLAccountBalance">
+      <http:operation location="/GLAccountBalance" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceFiscal">
+      <http:operation location="/GLAccountBalanceFiscal" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceYearEnd">
+      <http:operation location="/GLAccountBalanceYearEnd" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactions">
+      <http:operation location="/GLAccountTransactions" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsAndContact">
+      <http:operation location="/GLAccountTransactionsAndContact" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsFiscal">
+      <http:operation location="/GLAccountTransactionsFiscal" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenue">
+      <http:operation location="/NetRevenue" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenueFiscal">
+      <http:operation location="/NetRevenueFiscal" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItems">
+      <http:operation location="/OutstandingCreditorItems" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDateOutstanding">
+      <http:operation location="/OutstandingCreditorItemsByDateOutstanding" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDate">
+      <http:operation location="/OutstandingCreditorItemsByDate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorWithPaymentReference">
+      <http:operation location="/OutstandingCreditorWithPaymentReference" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItems">
+      <http:operation location="/OutstandingDebtorItems" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDateOutstanding">
+      <http:operation location="/OutstandingDebtorItemsByDateOutstanding" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsWithLanguage">
+      <http:operation location="/OutstandingDebtorItemsWithLanguage" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDate">
+      <http:operation location="/OutstandingDebtorItemsByDate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorWithPaymentReference">
+      <http:operation location="/OutstandingDebtorWithPaymentReference" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItem">
+      <http:operation location="/CheckOutstandingItem" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItemAdmin">
+      <http:operation location="/CheckOutstandingItemAdmin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <http:operation location="/Authenticate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <http:operation location="/AuthenticateClient" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <http:operation location="/AuthenticateByUserName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <http:operation location="/Domains" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <http:operation location="/Companies" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <http:operation location="/AdministrationID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <http:operation location="/Administrations" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <http:operation location="/AdministrationsWithInternalCustomerCode" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <http:operation location="/GetCurrentDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <http:operation location="/SetCurrentDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <http:operation location="/Language" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <http:operation location="/SupportedLanguages" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <http:operation location="/SetLanguage" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AccountingHttpPost" type="tns:AccountingHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GLAccountBalance">
+      <http:operation location="/GLAccountBalance" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceFiscal">
+      <http:operation location="/GLAccountBalanceFiscal" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountBalanceYearEnd">
+      <http:operation location="/GLAccountBalanceYearEnd" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactions">
+      <http:operation location="/GLAccountTransactions" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsAndContact">
+      <http:operation location="/GLAccountTransactionsAndContact" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GLAccountTransactionsFiscal">
+      <http:operation location="/GLAccountTransactionsFiscal" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenue">
+      <http:operation location="/NetRevenue" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NetRevenueFiscal">
+      <http:operation location="/NetRevenueFiscal" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItems">
+      <http:operation location="/OutstandingCreditorItems" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDateOutstanding">
+      <http:operation location="/OutstandingCreditorItemsByDateOutstanding" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorItemsByDate">
+      <http:operation location="/OutstandingCreditorItemsByDate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingCreditorWithPaymentReference">
+      <http:operation location="/OutstandingCreditorWithPaymentReference" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItems">
+      <http:operation location="/OutstandingDebtorItems" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDateOutstanding">
+      <http:operation location="/OutstandingDebtorItemsByDateOutstanding" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsWithLanguage">
+      <http:operation location="/OutstandingDebtorItemsWithLanguage" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorItemsByDate">
+      <http:operation location="/OutstandingDebtorItemsByDate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OutstandingDebtorWithPaymentReference">
+      <http:operation location="/OutstandingDebtorWithPaymentReference" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItem">
+      <http:operation location="/CheckOutstandingItem" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOutstandingItemAdmin">
+      <http:operation location="/CheckOutstandingItemAdmin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <http:operation location="/Authenticate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <http:operation location="/AuthenticateClient" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <http:operation location="/AuthenticateByUserName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <http:operation location="/Domains" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <http:operation location="/Companies" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <http:operation location="/AdministrationID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <http:operation location="/Administrations" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <http:operation location="/AdministrationsWithInternalCustomerCode" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <http:operation location="/GetCurrentDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <http:operation location="/SetCurrentDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <http:operation location="/Language" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <http:operation location="/SupportedLanguages" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <http:operation location="/SetLanguage" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Accounting">
+    <wsdl:port name="AccountingSoap" binding="tns:AccountingSoap">
+      <soap:address location="https://api.yukiworks.be/ws/Accounting.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AccountingSoap12" binding="tns:AccountingSoap12">
+      <soap12:address location="https://api.yukiworks.be/ws/Accounting.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AccountingHttpGet" binding="tns:AccountingHttpGet">
+      <http:address location="http://api.yukiworks.be/ws/Accounting.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AccountingHttpPost" binding="tns:AccountingHttpPost">
+      <http:address location="http://api.yukiworks.be/ws/Accounting.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

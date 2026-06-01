@@ -1,0 +1,48 @@
+{
+  "name": "yuki-mcp",
+  "version": "1.0.0",
+  "description": "MCP server exposing the Yuki accounting SOAP webservices as tools",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dytto",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dytto-ai/yuki-mcp.git"
+  },
+  "homepage": "https://github.com/Dytto-ai/yuki-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Dytto-ai/yuki-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "yuki",
+    "accounting",
+    "soap"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "yuki-mcp": "build/index.js"
+  },
+  "scripts": {
+    "fetch-wsdls": "tsx scripts/fetch-wsdls.ts",
+    "generate": "tsx scripts/generate-operations.ts",
+    "build": "tsc",
+    "start": "node build/index.js",
+    "test": "tsx --test test/*.test.ts",
+    "smoke": "tsx test/smoke.ts",
+    "e2e": "tsx test/e2e.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.13.0",
+    "fast-xml-parser": "^5.2.5",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "@types/node": "^22.15.0"
+  }
+}

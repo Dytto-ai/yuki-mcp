@@ -1,0 +1,1470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.theyukicompany.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://www.theyukicompany.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.theyukicompany.com/">
+      <s:element name="ImportStatement">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statementText" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ImportStatementResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ImportStatementResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ImportSingleStatementLine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountGlCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="transactionCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="offsetAccount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="offsetName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="transactionDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="transactionDescription" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ImportSingleStatementLineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ImportSingleStatementLineResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ImportSingleStatementProjectLine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountGlCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="transactionCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="offsetAccount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="offsetName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="transactionDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="transactionDescription" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="projectCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="projectName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ImportSingleStatementProjectLineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ImportSingleStatementProjectLineResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Authenticate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accessKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClient">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="clientID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="clientSecret" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accessKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClientResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateClientResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateByUserName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateByUserNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateByUserNameResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Domains">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DomainsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DomainsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Companies">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompaniesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CompaniesResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="administrationName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Administrations">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationsResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsWithInternalCustomerCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdministrationsWithInternalCustomerCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdministrationsWithInternalCustomerCodeResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCurrentDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCurrentDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCurrentDomainResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCurrentDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domainID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCurrentDomainResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Language">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LanguageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LanguageResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SupportedLanguages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SupportedLanguagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SupportedLanguagesResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLanguage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="language" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLanguageResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ImportStatementSoapIn">
+    <wsdl:part name="parameters" element="tns:ImportStatement" />
+  </wsdl:message>
+  <wsdl:message name="ImportStatementSoapOut">
+    <wsdl:part name="parameters" element="tns:ImportStatementResponse" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementLineSoapIn">
+    <wsdl:part name="parameters" element="tns:ImportSingleStatementLine" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementLineSoapOut">
+    <wsdl:part name="parameters" element="tns:ImportSingleStatementLineResponse" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementProjectLineSoapIn">
+    <wsdl:part name="parameters" element="tns:ImportSingleStatementProjectLine" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementProjectLineSoapOut">
+    <wsdl:part name="parameters" element="tns:ImportSingleStatementProjectLineResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapIn">
+    <wsdl:part name="parameters" element="tns:Authenticate" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateClient" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateClientResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateByUserName" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateByUserNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="DomainsSoapIn">
+    <wsdl:part name="parameters" element="tns:Domains" />
+  </wsdl:message>
+  <wsdl:message name="DomainsSoapOut">
+    <wsdl:part name="parameters" element="tns:DomainsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesSoapIn">
+    <wsdl:part name="parameters" element="tns:Companies" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesSoapOut">
+    <wsdl:part name="parameters" element="tns:CompaniesResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDSoapIn">
+    <wsdl:part name="parameters" element="tns:AdministrationID" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsSoapIn">
+    <wsdl:part name="parameters" element="tns:Administrations" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:AdministrationsWithInternalCustomerCode" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:AdministrationsWithInternalCustomerCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCurrentDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCurrentDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:SetCurrentDomain" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:SetCurrentDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="LanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:Language" />
+  </wsdl:message>
+  <wsdl:message name="LanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:LanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesSoapIn">
+    <wsdl:part name="parameters" element="tns:SupportedLanguages" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesSoapOut">
+    <wsdl:part name="parameters" element="tns:SupportedLanguagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:SetLanguage" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:SetLanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="ImportStatementHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="statementText" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ImportStatementHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementLineHttpGetIn">
+    <wsdl:part name="sessionId" type="s:string" />
+    <wsdl:part name="accountGlCode" type="s:string" />
+    <wsdl:part name="transactionCode" type="s:string" />
+    <wsdl:part name="offsetAccount" type="s:string" />
+    <wsdl:part name="offsetName" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+    <wsdl:part name="transactionDescription" type="s:string" />
+    <wsdl:part name="amount" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementLineHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementProjectLineHttpGetIn">
+    <wsdl:part name="sessionId" type="s:string" />
+    <wsdl:part name="accountGlCode" type="s:string" />
+    <wsdl:part name="transactionCode" type="s:string" />
+    <wsdl:part name="offsetAccount" type="s:string" />
+    <wsdl:part name="offsetName" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+    <wsdl:part name="transactionDescription" type="s:string" />
+    <wsdl:part name="amount" type="s:string" />
+    <wsdl:part name="projectCode" type="s:string" />
+    <wsdl:part name="projectName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementProjectLineHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpGetIn">
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpGetIn">
+    <wsdl:part name="clientID" type="s:string" />
+    <wsdl:part name="clientSecret" type="s:string" />
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpGetIn">
+    <wsdl:part name="userName" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domainID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpGetOut" />
+  <wsdl:message name="LanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LanguageHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpGetOut" />
+  <wsdl:message name="ImportStatementHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationID" type="s:string" />
+    <wsdl:part name="statementText" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ImportStatementHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementLineHttpPostIn">
+    <wsdl:part name="sessionId" type="s:string" />
+    <wsdl:part name="accountGlCode" type="s:string" />
+    <wsdl:part name="transactionCode" type="s:string" />
+    <wsdl:part name="offsetAccount" type="s:string" />
+    <wsdl:part name="offsetName" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+    <wsdl:part name="transactionDescription" type="s:string" />
+    <wsdl:part name="amount" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementLineHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementProjectLineHttpPostIn">
+    <wsdl:part name="sessionId" type="s:string" />
+    <wsdl:part name="accountGlCode" type="s:string" />
+    <wsdl:part name="transactionCode" type="s:string" />
+    <wsdl:part name="offsetAccount" type="s:string" />
+    <wsdl:part name="offsetName" type="s:string" />
+    <wsdl:part name="transactionDate" type="s:string" />
+    <wsdl:part name="transactionDescription" type="s:string" />
+    <wsdl:part name="amount" type="s:string" />
+    <wsdl:part name="projectCode" type="s:string" />
+    <wsdl:part name="projectName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ImportSingleStatementProjectLineHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpPostIn">
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpPostIn">
+    <wsdl:part name="clientID" type="s:string" />
+    <wsdl:part name="clientSecret" type="s:string" />
+    <wsdl:part name="accessKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClientHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpPostIn">
+    <wsdl:part name="userName" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateByUserNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DomainsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CompaniesHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="administrationName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AdministrationsWithInternalCustomerCodeHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentDomainHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="domainID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetCurrentDomainHttpPostOut" />
+  <wsdl:message name="LanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LanguageHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SupportedLanguagesHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="language" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetLanguageHttpPostOut" />
+  <wsdl:portType name="PettyCashSoap">
+    <wsdl:operation name="ImportStatement">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import the given petty cash statement in the Yuki CSV format</wsdl:documentation>
+      <wsdl:input message="tns:ImportStatementSoapIn" />
+      <wsdl:output message="tns:ImportStatementSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementLine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import a single petty cash statement line as petty cash statement. If import fails, an error message is returned.</wsdl:documentation>
+      <wsdl:input message="tns:ImportSingleStatementLineSoapIn" />
+      <wsdl:output message="tns:ImportSingleStatementLineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementProjectLine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import a single petty cash statement line as petty cash statement. If import fails, an error message is returned.</wsdl:documentation>
+      <wsdl:input message="tns:ImportSingleStatementProjectLineSoapIn" />
+      <wsdl:output message="tns:ImportSingleStatementProjectLineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateSoapIn" />
+      <wsdl:output message="tns:AuthenticateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientSoapIn" />
+      <wsdl:output message="tns:AuthenticateClientSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameSoapIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsSoapIn" />
+      <wsdl:output message="tns:DomainsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesSoapIn" />
+      <wsdl:output message="tns:CompaniesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDSoapIn" />
+      <wsdl:output message="tns:AdministrationIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsSoapIn" />
+      <wsdl:output message="tns:AdministrationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeSoapIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainSoapIn" />
+      <wsdl:output message="tns:GetCurrentDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainSoapIn" />
+      <wsdl:output message="tns:SetCurrentDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageSoapIn" />
+      <wsdl:output message="tns:LanguageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesSoapIn" />
+      <wsdl:output message="tns:SupportedLanguagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageSoapIn" />
+      <wsdl:output message="tns:SetLanguageSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="PettyCashHttpGet">
+    <wsdl:operation name="ImportStatement">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import the given petty cash statement in the Yuki CSV format</wsdl:documentation>
+      <wsdl:input message="tns:ImportStatementHttpGetIn" />
+      <wsdl:output message="tns:ImportStatementHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementLine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import a single petty cash statement line as petty cash statement. If import fails, an error message is returned.</wsdl:documentation>
+      <wsdl:input message="tns:ImportSingleStatementLineHttpGetIn" />
+      <wsdl:output message="tns:ImportSingleStatementLineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementProjectLine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import a single petty cash statement line as petty cash statement. If import fails, an error message is returned.</wsdl:documentation>
+      <wsdl:input message="tns:ImportSingleStatementProjectLineHttpGetIn" />
+      <wsdl:output message="tns:ImportSingleStatementProjectLineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateClientHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsHttpGetIn" />
+      <wsdl:output message="tns:DomainsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesHttpGetIn" />
+      <wsdl:output message="tns:CompaniesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDHttpGetIn" />
+      <wsdl:output message="tns:AdministrationIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsHttpGetIn" />
+      <wsdl:output message="tns:AdministrationsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeHttpGetIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainHttpGetIn" />
+      <wsdl:output message="tns:GetCurrentDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainHttpGetIn" />
+      <wsdl:output message="tns:SetCurrentDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageHttpGetIn" />
+      <wsdl:output message="tns:LanguageHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesHttpGetIn" />
+      <wsdl:output message="tns:SupportedLanguagesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageHttpGetIn" />
+      <wsdl:output message="tns:SetLanguageHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="PettyCashHttpPost">
+    <wsdl:operation name="ImportStatement">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import the given petty cash statement in the Yuki CSV format</wsdl:documentation>
+      <wsdl:input message="tns:ImportStatementHttpPostIn" />
+      <wsdl:output message="tns:ImportStatementHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementLine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import a single petty cash statement line as petty cash statement. If import fails, an error message is returned.</wsdl:documentation>
+      <wsdl:input message="tns:ImportSingleStatementLineHttpPostIn" />
+      <wsdl:output message="tns:ImportSingleStatementLineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementProjectLine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Import a single petty cash statement line as petty cash statement. If import fails, an error message is returned.</wsdl:documentation>
+      <wsdl:input message="tns:ImportSingleStatementProjectLineHttpPostIn" />
+      <wsdl:output message="tns:ImportSingleStatementProjectLineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key is given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if a valid API key and API client are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateClientHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateClientHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a session ID if an existing Yuki username and password are given</wsdl:documentation>
+      <wsdl:input message="tns:AuthenticateByUserNameHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateByUserNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all domains that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:DomainsHttpPostIn" />
+      <wsdl:output message="tns:DomainsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all available administrations</wsdl:documentation>
+      <wsdl:input message="tns:CompaniesHttpPostIn" />
+      <wsdl:output message="tns:CompaniesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns an administration ID for the given administration name</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationIDHttpPostIn" />
+      <wsdl:output message="tns:AdministrationIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsHttpPostIn" />
+      <wsdl:output message="tns:AdministrationsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all administrations with internal customer code that can be accessed with the given session ID</wsdl:documentation>
+      <wsdl:input message="tns:AdministrationsWithInternalCustomerCodeHttpPostIn" />
+      <wsdl:output message="tns:AdministrationsWithInternalCustomerCodeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the current Yuki domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:GetCurrentDomainHttpPostIn" />
+      <wsdl:output message="tns:GetCurrentDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set the current domain for the active session</wsdl:documentation>
+      <wsdl:input message="tns:SetCurrentDomainHttpPostIn" />
+      <wsdl:output message="tns:SetCurrentDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">The language of the current user</wsdl:documentation>
+      <wsdl:input message="tns:LanguageHttpPostIn" />
+      <wsdl:output message="tns:LanguageHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the supported languages for the domain</wsdl:documentation>
+      <wsdl:input message="tns:SupportedLanguagesHttpPostIn" />
+      <wsdl:output message="tns:SupportedLanguagesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the language for the webservice session</wsdl:documentation>
+      <wsdl:input message="tns:SetLanguageHttpPostIn" />
+      <wsdl:output message="tns:SetLanguageHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PettyCashSoap" type="tns:PettyCashSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ImportStatement">
+      <soap:operation soapAction="http://www.theyukicompany.com/ImportStatement" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementLine">
+      <soap:operation soapAction="http://www.theyukicompany.com/ImportSingleStatementLine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementProjectLine">
+      <soap:operation soapAction="http://www.theyukicompany.com/ImportSingleStatementProjectLine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap:operation soapAction="http://www.theyukicompany.com/Authenticate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <soap:operation soapAction="http://www.theyukicompany.com/AuthenticateClient" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <soap:operation soapAction="http://www.theyukicompany.com/AuthenticateByUserName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <soap:operation soapAction="http://www.theyukicompany.com/Domains" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <soap:operation soapAction="http://www.theyukicompany.com/Companies" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <soap:operation soapAction="http://www.theyukicompany.com/AdministrationID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <soap:operation soapAction="http://www.theyukicompany.com/Administrations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <soap:operation soapAction="http://www.theyukicompany.com/AdministrationsWithInternalCustomerCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/GetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <soap:operation soapAction="http://www.theyukicompany.com/SetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <soap:operation soapAction="http://www.theyukicompany.com/Language" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <soap:operation soapAction="http://www.theyukicompany.com/SupportedLanguages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <soap:operation soapAction="http://www.theyukicompany.com/SetLanguage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PettyCashSoap12" type="tns:PettyCashSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ImportStatement">
+      <soap12:operation soapAction="http://www.theyukicompany.com/ImportStatement" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementLine">
+      <soap12:operation soapAction="http://www.theyukicompany.com/ImportSingleStatementLine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementProjectLine">
+      <soap12:operation soapAction="http://www.theyukicompany.com/ImportSingleStatementProjectLine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Authenticate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AuthenticateClient" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AuthenticateByUserName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Domains" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Companies" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AdministrationID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Administrations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <soap12:operation soapAction="http://www.theyukicompany.com/AdministrationsWithInternalCustomerCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/GetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SetCurrentDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <soap12:operation soapAction="http://www.theyukicompany.com/Language" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SupportedLanguages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <soap12:operation soapAction="http://www.theyukicompany.com/SetLanguage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PettyCashHttpGet" type="tns:PettyCashHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="ImportStatement">
+      <http:operation location="/ImportStatement" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementLine">
+      <http:operation location="/ImportSingleStatementLine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementProjectLine">
+      <http:operation location="/ImportSingleStatementProjectLine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <http:operation location="/Authenticate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <http:operation location="/AuthenticateClient" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <http:operation location="/AuthenticateByUserName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <http:operation location="/Domains" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <http:operation location="/Companies" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <http:operation location="/AdministrationID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <http:operation location="/Administrations" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <http:operation location="/AdministrationsWithInternalCustomerCode" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <http:operation location="/GetCurrentDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <http:operation location="/SetCurrentDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <http:operation location="/Language" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <http:operation location="/SupportedLanguages" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <http:operation location="/SetLanguage" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PettyCashHttpPost" type="tns:PettyCashHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="ImportStatement">
+      <http:operation location="/ImportStatement" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementLine">
+      <http:operation location="/ImportSingleStatementLine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ImportSingleStatementProjectLine">
+      <http:operation location="/ImportSingleStatementProjectLine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <http:operation location="/Authenticate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClient">
+      <http:operation location="/AuthenticateClient" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateByUserName">
+      <http:operation location="/AuthenticateByUserName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Domains">
+      <http:operation location="/Domains" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Companies">
+      <http:operation location="/Companies" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationID">
+      <http:operation location="/AdministrationID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Administrations">
+      <http:operation location="/Administrations" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdministrationsWithInternalCustomerCode">
+      <http:operation location="/AdministrationsWithInternalCustomerCode" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentDomain">
+      <http:operation location="/GetCurrentDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCurrentDomain">
+      <http:operation location="/SetCurrentDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="Language">
+      <http:operation location="/Language" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SupportedLanguages">
+      <http:operation location="/SupportedLanguages" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLanguage">
+      <http:operation location="/SetLanguage" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PettyCash">
+    <wsdl:port name="PettyCashSoap" binding="tns:PettyCashSoap">
+      <soap:address location="https://api.yukiworks.be/ws/Pettycash.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PettyCashSoap12" binding="tns:PettyCashSoap12">
+      <soap12:address location="https://api.yukiworks.be/ws/Pettycash.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PettyCashHttpGet" binding="tns:PettyCashHttpGet">
+      <http:address location="http://api.yukiworks.be/ws/Pettycash.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PettyCashHttpPost" binding="tns:PettyCashHttpPost">
+      <http:address location="http://api.yukiworks.be/ws/Pettycash.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
